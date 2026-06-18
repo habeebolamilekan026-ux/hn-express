@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H&N Logistics Delivery Express | Management Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- PERSISTENT CORE CONTROL NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')"><span id="navCompanyName">H&N</span><span class="orange-text">.EXPRESS</span></div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('book')">Book Delivery</a></li>
+            <li><a href="#" onclick="showPage('track')">Track Parcel</a></li>
+            <li><a href="#" onclick="showPage('marketplace')">Vendor Space</a></li>
+            <li><a href="#" onclick="showPage('admin')" class="admin-nav-btn">🔐 Admin Portal</a></li>
+        </ul>
+        <div class="system-status">
+            <span class="pulse-dot"></span> OPERATIONAL TERMINAL ONLINE
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HERO & HOME INTERFACE -->
+    <main id="home" class="page active">
+        <section class="hero-canvas">
+            <div class="hero-graphic-bg"></div>
+            <div class="hero-overlay-shade"></div>
+            <div class="hero-content">
+                <h1 id="heroTitle">Reliable Pickup.<br><span>Secure Delivery.</span> On Time.</h1>
+                <p id="heroTagline">Premium technology-driven corporate logistics management built exclusively for online vendors, wig providers, and small businesses across Ibadan.</p>
+                <div class="hero-btns">
+                    <button class="btn-cta" onclick="showPage('book')">🚀 Dispatch New Booking</button>
+                    <button class="btn-outline" onclick="showPage('track')">📡 Trace Waybill Pipeline</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-container">
+            <h2 class="section-title">Operational Ibadan Sectors</h2>
+            <div class="map-split-layout">
+                <div class="zones-container" id="zonesList"></div>
+                <div class="vector-map-graphic-box">
+                    <div class="map-glow-flare"></div>
+                    <div class="radar-ping-node" style="top: 30%; left: 40%;"><span></span></div>
+                    <div class="radar-ping-node" style="top: 60%; left: 50%;"><span></span></div>
+                    <div class="map-label-overlay">📡 LIVE SYSTEM HUB MAPPING</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE 2: REAL-TIME CALCULATION & BOOKING PORTAL -->
+    <main id="book" class="page">
+        <div class="main-container">
+            <div class="portal-card">
+                <h2>Logistics Booking Entry</h2>
+                <p class="card-subtitle">Fill out tracking payload parameters. Pricing scales dynamically based on true kilometer metrics across Ibadan coordinates.</p>
+                
+                <form id="bookingForm" onsubmit="generateManifest(event)">
+                    <div class="form-section-title">1. Dispatch Signatures</div>
+                    <div class="form-grid">
+                        <input type="text" id="senderName" placeholder="Sender Full Name / Brand" required>
+                        <input type="tel" id="senderPhone" placeholder="Sender Mobile Line" required>
+                    </div>
+
+                    <div class="form-section-title">2. Transit Route Mapping</div>
+                    <div class="form-grid">
+                        <select id="pickupArea" onchange="calculateEstimate()" required></select>
+                        <input type="text" id="pickupAddress" placeholder="Detailed Pickup Street Address" required>
+                    </div>
+                    <div class="form-grid">
+                        <select id="deliveryArea" onchange="calculateEstimate()" required></select>
+                        <input type="text" id="dropoffAddress" placeholder="Detailed Destination Street Address" required>
+                    </div>
+
+                    <div class="form-section-title">3. Payload Parameters</div>
+                    <div class="form-grid">
+                        <input type="text" id="itemType" placeholder="Package Content (e.g. Luxury Hair Wig, Boxed Shoes)" required>
+                        <select id="packageCategory" required>
+                            <option value="" disabled selected>Category Classification</option>
+                            <option value="Fashion">Fashion & Apparel</option>
+                            <option value="Wigs">Wigs & Beauty Products</option>
+                            <option value="Shoes">Shoe Collections</option>
+                            <option value="Electronics">Consumer Electronics</option>
+                            <option value="General">General Merchandise</option>
+                        </select>
+                    </div>
+                    <div class="form-grid">
+                        <select id="packageSize" onchange="calculateEstimate()" required>
+                            <option value="Standard">Standard Weight Package</option>
+                            <option value="Heavy">Heavy Parcel / Cargo Surcharge</option>
+                        </select>
+                        <input type="number" id="extraStops" min="0" value="0" placeholder="Extra Intermediary Stops" onchange="calculateEstimate()">
+                    </div>
+
+                    <div class="form-section-title">4. Dispatch Schedule</div>
+                    <div class="form-grid">
+                        <input type="date" id="bookingDate" required>
+                        <select id="timeSlot" required>
+                            <option value="Morning Window (08:00 AM - 12:00 PM)">Morning Window (08:00 AM - 12:00 PM)</option>
+                            <option value="Afternoon Window (12:00 PM - 04:00 PM)">Afternoon Window (12:00 PM - 04:00 PM)</option>
+                        </select>
+                    </div>
+
+                    <div class="toggle-container">
+                        <input type="checkbox" id="isUrgent" onchange="calculateEstimate()">
+                        <label for="isUrgent">Activate High-Priority Urgent Delivery Tier</label>
+                    </div>
+
+                    <!-- LIVE PRICING INTERFACE LAYER -->
+                    <div class="live-estimator-container">
+                        <div class="live-estimator">
+                            <span>Computed Fare Rate:</span>
+                            <strong id="livePriceDisplay">₦0.00</strong>
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC BANK INTERFACE -->
+                    <div class="payment-details-box">
+                        <div class="form-section-title" style="margin-top:0; color:var(--brand-orange)">💳 Settlement Gateway</div>
+                        <div class="bank-row"><span>Bank:</span><strong id="displayBankName">---</strong></div>
+                        <div class="bank-row"><span>Account Name:</span><strong id="displayAccName">---</strong></div>
+                        <div class="bank-row"><span>Account Number:</span><strong id="displayAccNumber" style="font-size:1.3rem; color:var(--text-pure);">---</strong></div>
+                        <p class="payment-alert" id="displayPaymentInstructions">---</p>
+                    </div>
+
+                    <button type="submit" class="btn-submit-booking">🔒 Compile Manifest & Lock Waybill</button>
+                </form>
+
+                <div id="bookingOutput"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE 3: REAL-TIME TRACKING NODE ENGINE -->
+    <main id="track" class="page">
+        <div class="main-container">
+            <div class="portal-card admin-panel-card">
+                <h2>Real-Time Tracking Node</h2>
+                <p class="card-subtitle">Input your waybill reference token string to trace live delivery pipelines across Ibadan sectors.</p>
+                
+                <div class="search-wrapper">
+                    <input type="text" id="trackingInput" placeholder="e.g. HNX-IBD-260619-J34R">
+                    <button class="btn-search" onclick="executeTracking()">Search Radar</button>
+                </div>
+
+                <!-- DYNAMIC MAP RENDERING INTERFACE -->
+                <div id="trackingUIOutput"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE 4: VENDOR MARKETPLACE PRICING AD PLANS -->
+    <main id="marketplace" class="page">
+        <div class="main-container">
+            <h2 class="section-title">Premium Partner Marketplace</h2>
+            <div class="ad-tier-grid" id="adPlansContainer"></div>
+        </div>
+    </main>
+
+    <!-- PAGE 5: THE SECURE CENTRAL AD CONTROL CONSOLE -->
+    <main id="admin" class="page">
+        <div class="main-container">
+            <div class="portal-card admin-panel-card">
+                <div class="admin-header-flex">
+                    <h2>⚙️ Super Admin Engine Settings</h2>
+                    <button class="btn-logout" onclick="lockAdminPanel()">Lock Terminal</button>
+                </div>
+                <p class="card-subtitle">Global settings system. Updates made here cascade instantly across all front-facing client structures.</p>
+
+                <!-- SECTION A: PROFILE MANAGEMENT -->
+                <div class="admin-settings-section">
+                    <h3>🏢 Company Architecture Profile</h3>
+                    <div class="form-grid">
+                        <div><label>Company Display Title</label><input type="text" id="cfgName"></div>
+                        <div><label>Tagline Subtext</label><input type="text" id="cfgTagline"></div>
+                    </div>
+                </div>
+
+                <!-- SECTION B: CONTACT MANAGEMENT INFRASTRUCTURE -->
+                <div class="admin-settings-section">
+                    <h3>📞 System Contact Directories</h3>
+                    <div class="form-grid">
+                        <div><label>Nigeria Support Line (WhatsApp Target)</label><input type="text" id="cfgWaNgr"></div>
+                        <div><label>International Line</label><input type="text" id="cfgIntlPhone"></div>
+                    </div>
+                </div>
+
+                <!-- SECTION C: DYNAMIC PAYMENT GATEWAY MANAGEMENT -->
+                <div class="admin-settings-section">
+                    <h3>💳 Dynamic Revenue Banking Vault</h3>
+                    <div class="form-grid">
+                        <div><label>Bank Institution Name</label><input type="text" id="cfgBankName"></div>
+                        <div><label>Account Holder Label Name</label><input type="text" id="cfgAccName"></div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <label>Target Account Number</label>
+                        <input type="text" id="cfgAccNumber">
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <label>Payment Routing Instructions</label>
+                        <input type="text" id="cfgPayInstructions">
+                    </div>
+                </div>
+
+                <!-- SECTION D: DYNAMIC PRICING ENGINE SETTINGS -->
+                <div class="admin-settings-section">
+                    <h3>💰 Dynamic Logistics Pricing Formula Matrix</h3>
+                    <div class="justification-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                        <div><label>Base Entry Fare (₦)</label><input type="number" id="cfgBaseFare"></div>
+                        <div><label>Per KM Multiplier (₦)</label><input type="number" id="cfgPerKm"></div>
+                        <div><label>Minimum Flat Floor (₦)</label><input type="number" id="cfgMinCharge"></div>
+                    </div>
+                    <div class="justification-grid" style="grid-template-columns: 1fr 1fr; margin-top:15px;">
+                        <div><label>Urgent Delivery Upcharge (₦)</label><input type="number" id="cfgUrgentCharge"></div>
+                        <div><label>Heavy Cargo Weight Fee (₦)</label><input type="number" id="cfgHeavyCharge"></div>
+                    </div>
+                </div>
+
+                <!-- SECTION E: ADVERTISING PLANS ENGINE -->
+                <div class="admin-settings-section">
+                    <h3>📊 Subscription Marketplace Ad Plan Prices</h3>
+                    <div class="justification-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                        <div><label>Silver Tier Monthly (₦)</label><input type="number" id="cfgPriceSilver"></div>
+                        <div><label>Gold Tier Monthly (₦)</label><input type="number" id="cfgPriceGold"></div>
+                        <div><label>Platinum Tier Monthly (₦)</label><input type="number" id="cfgPricePlatinum"></div>
+                    </div>
+                </div>
+
+                <button class="btn-save-settings" onclick="commitAdminSettings()">💾 Save & Cascade Changes Globally</button>
+
+                <!-- SECTION F: SECURITY AUDIT TRACK LOGS -->
+                <div class="admin-settings-section" style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px;">
+                    <h3 style="color:var(--brand-orange)">🛡️ Immutable Security Audit Logs System</h3>
+                    <div id="auditLogOutput" class="audit-log-terminal"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p id="footerText">© 2026 H&N Logistics Delivery Express. Ibadan Corporate Infrastructure Division.</p>
+        <p>Reliable Pickup. Secure Delivery. On Time.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
